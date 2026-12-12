@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
-import httpx
+import httpx2
 from aiofile import async_open
 
 from seplis import utils
@@ -29,7 +29,7 @@ async def get_ids(
         return
     tmp = os.path.join(tempfile.mkdtemp('seplis'), 'data.gz')
     try:
-        async with httpx.AsyncClient() as client:
+        async with httpx2.AsyncClient() as client:
             async with client.stream('GET', url) as r:
                 async with async_open(tmp, 'wb') as f:
                     async for chunk in r.aiter_bytes():
@@ -48,7 +48,7 @@ async def _get_url(export: Literal['movie_ids', 'tv_series_ids']) -> str | None:
     ]
     for dt in dts:
         url = f'http://files.tmdb.org/p/exports/{export}_{dt}.json.gz'
-        async with httpx.AsyncClient() as client:
+        async with httpx2.AsyncClient() as client:
             r = await client.head(url)
             if r.status_code == 200:
                 return url

@@ -4,7 +4,7 @@ import os
 import tempfile
 from datetime import datetime
 
-import httpx
+import httpx2
 import sqlalchemy as sa
 from aiofile import async_open
 from pydantic import BaseModel, ConfigDict
@@ -142,7 +142,7 @@ class Rating(BaseModel):
 async def get_ratings() -> dict[str, Rating]:
     tmp = os.path.join(tempfile.mkdtemp('seplis'), 'data.gz')
     try:
-        async with httpx.AsyncClient() as client:
+        async with httpx2.AsyncClient() as client:
             async with client.stream(
                 'GET', 'https://datasets.imdbws.com/title.ratings.tsv.gz'
             ) as r:

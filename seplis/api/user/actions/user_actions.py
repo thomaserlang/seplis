@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 from typing import Any, cast
 
 import sqlalchemy as sa
-from passlib.hash import pbkdf2_sha256  # ty: ignore[unresolved-import]
+from passlib.hash import pbkdf2_sha256  # ty: ignore[missing-module-member]
 from sqlalchemy.engine import RowMapping
 from starlette.concurrency import run_in_threadpool
 

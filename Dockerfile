@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:python3.14-trixie AS pybuilder
+FROM ghcr.io/astral-sh/uv:python3.15-trixie AS pybuilder
 ENV UV_PYTHON_DOWNLOADS=0
 
 WORKDIR /app
@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
 
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
 COPY --from=pybuilder --chown=app:app /app /app
 

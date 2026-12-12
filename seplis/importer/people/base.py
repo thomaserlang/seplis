@@ -3,7 +3,7 @@ import os.path
 import time
 from typing import Any, Literal
 
-import httpx
+import httpx2
 
 from seplis import config
 from seplis.api.image import ImageImport
@@ -11,7 +11,7 @@ from seplis.api.person import PersonUpdate
 
 importers: dict[str, ImporterBase] = {}
 
-client = httpx.AsyncClient()
+client = httpx2.AsyncClient()
 
 
 def register_importer(obj: object) -> None:

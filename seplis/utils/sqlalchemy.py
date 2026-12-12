@@ -13,7 +13,7 @@ class UUID(sa.types.UserDefinedType):
     def get_col_spec(self, **kw: Any) -> str:
         return 'UUID'
 
-    def bind_processor(  # ty: ignore[invalid-method-override]
+    def bind_processor(  # ty: ignore[incompatible-method-override]
         self, dialect: Dialect
     ) -> Callable[[Any], str | None]:
         def process(value: Any) -> str | None:
@@ -23,7 +23,7 @@ class UUID(sa.types.UserDefinedType):
 
         return process
 
-    def result_processor(  # ty: ignore[invalid-method-override]
+    def result_processor(  # ty: ignore[incompatible-method-override]
         self, dialect: Dialect, coltype: Any
     ) -> Callable[[Any], str | None]:
         def process(value: Any) -> str | None:

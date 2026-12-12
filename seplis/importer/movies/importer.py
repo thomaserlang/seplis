@@ -2,7 +2,7 @@ import asyncio
 from datetime import date
 from typing import Any
 
-import httpx
+import httpx2
 import sqlalchemy as sa
 
 from ... import config, logger
@@ -43,7 +43,7 @@ statuses = {
     'Canceled': 6,
 }
 
-client = httpx.AsyncClient()
+client = httpx2.AsyncClient()
 
 
 async def update_movie(movie_id: int | None = None, movie: Movie | None = None) -> None:

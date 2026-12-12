@@ -61,8 +61,9 @@ async def finish_rebuild(name: str) -> None:
         async with index_lock():
             if await database.redis.get(redis_key('building')) != name:
                 raise RuntimeError('Search rebuild journal was lost; rebuild again')
-            changes = await database.redis.execute_command(
-                'HRANDFIELD', redis_key('changes'), 100, 'WITHVALUES'
+            changes = await cast(
+                Any,
+                database.redis.hrandfield(redis_key('changes'), 100, withvalues=True),
             )
             if not changes:
                 await request('PUT', f'/aliases/{alias}', json={'collection_name': name})

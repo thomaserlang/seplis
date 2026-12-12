@@ -1,7 +1,7 @@
 import subprocess
 from typing import Any
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from pydantic import TypeAdapter
 
 from seplis.api.user.actions.token_actions import create_token

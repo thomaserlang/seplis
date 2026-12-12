@@ -1,9 +1,9 @@
 import io
 from datetime import date
 
-import httpx
+import httpx2
 import pytest
-import respx
+import respx2
 from pydantic import AnyHttpUrl
 
 from seplis import config
@@ -23,7 +23,7 @@ from seplis.api.testbase import AsyncClient, parse_obj_as, run_file, user_signin
 
 
 @pytest.mark.asyncio
-@respx.mock
+@respx2.mock
 async def test_series_create(client: AsyncClient) -> None:
     await user_signin(
         client, ['series:create', 'series:edit', 'series:delete', 'series:manage_images']
@@ -319,8 +319,8 @@ async def test_series_create(client: AsyncClient) -> None:
     )
     assert r.status_code == 422, r.content
 
-    respx.post('http://storitch/store/session').mock(
-        return_value=httpx.Response(
+    respx2.post('http://storitch/store/session').mock(
+        return_value=httpx2.Response(
             200,
             json={
                 'type': 'image',
@@ -409,7 +409,7 @@ async def test_series_create(client: AsyncClient) -> None:
 
 
 @pytest.mark.asyncio
-@respx.mock
+@respx2.mock
 async def test_series_get(client: AsyncClient) -> None:
     r = await client.get('/2/series')
     assert r.status_code == 200

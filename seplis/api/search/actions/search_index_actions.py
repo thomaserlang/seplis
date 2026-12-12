@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from typing import Any, cast
 from uuid import uuid4
 
-import httpx
+import httpx2
 
 from seplis import config, utils
 from seplis.api.database import database
@@ -22,7 +22,7 @@ async def index_lock() -> AsyncGenerator[None]:
             yield
 
 
-async def request(method: str, path: str, **kwargs: Any) -> httpx.Response:
+async def request(method: str, path: str, **kwargs: Any) -> httpx2.Response:
     response = await database.search.request(method, path, **kwargs)
     response.raise_for_status()
     return response

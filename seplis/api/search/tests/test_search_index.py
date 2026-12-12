@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Any
 
-import httpx
+import httpx2
 import pytest
 import sqlalchemy as sa
 
@@ -81,8 +81,8 @@ async def test_bulk_refresh_paginates_and_updates_metadata(db: None) -> None:
 async def test_import_checks_each_result(
     monkeypatch: pytest.MonkeyPatch, body: str
 ) -> None:
-    async def response(*args: Any, **kwargs: Any) -> httpx.Response:
-        return httpx.Response(200, text=body)
+    async def response(*args: Any, **kwargs: Any) -> httpx2.Response:
+        return httpx2.Response(200, text=body)
 
     monkeypatch.setattr(search_index_actions, 'request', response)
     with pytest.raises(RuntimeError, match='Search import failed'):

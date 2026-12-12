@@ -6,7 +6,7 @@ from fastapi.openapi.models import SecuritySchemeType
 from fastapi.security import OAuth2PasswordBearer, SecurityScopes
 from fastapi.security.base import SecurityBase
 from fastapi.security.utils import get_authorization_scheme_param
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 
 from . import exceptions
 from .user.actions.token_actions import get_authenticated_user

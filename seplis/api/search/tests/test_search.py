@@ -1,7 +1,7 @@
 from datetime import date
 
 import pytest
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 
 from seplis.api.movie import MovieCreate, save_movie
 from seplis.api.search.actions.search_mapping import normalize_name

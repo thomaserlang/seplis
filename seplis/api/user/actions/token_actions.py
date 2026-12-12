@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, cast
 
 import sqlalchemy as sa
-from passlib.hash import pbkdf2_sha256  # ty: ignore[unresolved-import]
+from passlib.hash import pbkdf2_sha256  # ty: ignore[missing-module-member]
 from redis.asyncio.client import Pipeline
 from starlette.concurrency import run_in_threadpool
 

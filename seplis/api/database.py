@@ -2,7 +2,7 @@ import os
 import sys
 from warnings import filterwarnings
 
-import httpx
+import httpx2
 import redis.asyncio as redis
 from alembic import command
 from alembic.config import Config
@@ -30,7 +30,7 @@ class Database:
         self.session: async_sessionmaker[AsyncSession]
         self.redis: redis.Redis | redis.RedisCluster
         self.redis_queue: ArqRedis
-        self.search: httpx.AsyncClient
+        self.search: httpx2.AsyncClient
         self._test_setup: bool = False
         self._conn: AsyncConnection
 
@@ -52,7 +52,7 @@ class Database:
             self.engine, expire_on_commit=False, class_=AsyncSession
         )
 
-        self.search = httpx.AsyncClient(
+        self.search = httpx2.AsyncClient(
             base_url=config.api.typesense.host,
             headers={'X-TYPESENSE-API-KEY': config.api.typesense.api_key},
             timeout=15,

@@ -3,9 +3,9 @@ from datetime import date
 from importlib import import_module
 from unittest.mock import AsyncMock
 
-import httpx
+import httpx2
 import pytest
-import respx
+import respx2
 
 from seplis.api.contexts import AsyncSession
 from seplis.api.movie import MovieCreate, save_movie
@@ -26,12 +26,12 @@ from seplis.importer.themoviedb_export import IdData
 @pytest.mark.asyncio
 @pytest.mark.parametrize('aliases', [[], ['Alias']])
 async def test_create_person_and_skip_unchanged_metadata(
-    client: httpx.AsyncClient,
-    respx_mock: respx.MockRouter,
+    client: httpx2.AsyncClient,
+    respx2_mock: respx2.MockRouter,
     monkeypatch: pytest.MonkeyPatch,
     aliases: list[str],
 ) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/person/1').respond(
+    respx2_mock.get('https://api.themoviedb.org/3/person/1').respond(
         200,
         json={
             'id': 1,
@@ -63,8 +63,8 @@ async def test_create_person_and_skip_unchanged_metadata(
 
 @pytest.mark.asyncio
 async def test_series_cast_compares_imported_roles_with_stored_roles(
-    client: httpx.AsyncClient,
-    respx_mock: respx.MockRouter,
+    client: httpx2.AsyncClient,
+    respx2_mock: respx2.MockRouter,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     series = await save_series(
@@ -81,7 +81,7 @@ async def test_series_cast_compares_imported_roles_with_stored_roles(
             'roles': [{'character': 'Role', 'total_episodes': 3}],
         },
     )
-    route = respx_mock.get('https://api.themoviedb.org/3/tv/1/aggregate_credits')
+    route = respx2_mock.get('https://api.themoviedb.org/3/tv/1/aggregate_credits')
     cast = {
         'id': 2,
         'order': 0,
@@ -109,7 +109,7 @@ async def test_series_cast_compares_imported_roles_with_stored_roles(
 
 @pytest.mark.asyncio
 async def test_popularity_creates_series_with_importer_settings(
-    client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch
+    client: httpx2.AsyncClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     popularity = import_module('seplis.importer.series.update_popularity')
 
@@ -144,8 +144,8 @@ async def test_popularity_creates_series_with_importer_settings(
 @pytest.mark.asyncio
 @pytest.mark.parametrize('character', [' Role ', ''])
 async def test_movie_cast_normalizes_values_before_comparing(
-    client: httpx.AsyncClient,
-    respx_mock: respx.MockRouter,
+    client: httpx2.AsyncClient,
+    respx2_mock: respx2.MockRouter,
     monkeypatch: pytest.MonkeyPatch,
     character: str,
 ) -> None:
@@ -160,7 +160,7 @@ async def test_movie_cast_normalizes_values_before_comparing(
             'character': character.strip() or None,
         },
     )
-    route = respx_mock.get('https://api.themoviedb.org/3/movie/1/credits')
+    route = respx2_mock.get('https://api.themoviedb.org/3/movie/1/credits')
     cast = {'id': 2, 'name': 'Person', 'order': '0', 'character': character}
     route.respond(200, json={'cast': [cast]})
     save = AsyncMock(wraps=save_movie_cast)

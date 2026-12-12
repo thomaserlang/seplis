@@ -2,9 +2,9 @@ from datetime import UTC, date, datetime
 from typing import Any
 from unittest.mock import Mock
 
-import httpx
+import httpx2
 import pytest
-import respx
+import respx2
 from pydantic import ValidationError
 
 from seplis.api.common import validate_python
@@ -18,7 +18,7 @@ from seplis.importer.series.tvmaze import Tvmaze
 
 
 async def assert_episodes_saved(
-    client: httpx.AsyncClient, episodes: list[EpisodeUpdate]
+    client: httpx2.AsyncClient, episodes: list[EpisodeUpdate]
 ) -> None:
     series = await save_series(
         SeriesUpdate(title='Imported series', episodes=episodes), patch=False
@@ -36,12 +36,12 @@ async def assert_episodes_saved(
 
 @pytest.mark.asyncio
 async def test_tmdb_episode_dates_and_runtime(
-    client: httpx.AsyncClient, respx_mock: respx.MockRouter
+    client: httpx2.AsyncClient, respx2_mock: respx2.MockRouter
 ) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/tv/1').respond(
+    respx2_mock.get('https://api.themoviedb.org/3/tv/1').respond(
         200, json={'number_of_seasons': 1}
     )
-    respx_mock.get('https://api.themoviedb.org/3/tv/1/season/1').respond(
+    respx2_mock.get('https://api.themoviedb.org/3/tv/1/season/1').respond(
         200,
         json={
             'episodes': [
@@ -83,12 +83,12 @@ async def test_tmdb_episode_dates_and_runtime(
     ['2004-01-23T17:00:00Z', '2004-01-23T17:00:00+00:00', '2004-01-23T19:00:00+02:00'],
 )
 async def test_tvmaze_episode_dates(
-    client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch, timestamp: str
+    client: httpx2.AsyncClient, monkeypatch: pytest.MonkeyPatch, timestamp: str
 ) -> None:
     monkeypatch.setattr(
         'seplis.importer.series.tvmaze.requests.get',
         Mock(
-            return_value=httpx.Response(
+            return_value=httpx2.Response(
                 200,
                 json=[
                     {
@@ -119,9 +119,9 @@ async def test_tvmaze_episode_dates(
 @pytest.mark.asyncio
 @pytest.mark.parametrize('premiered', ['1997-08-13', None, ''])
 async def test_series_metadata_dates(
-    respx_mock: respx.MockRouter, monkeypatch: pytest.MonkeyPatch, premiered: str | None
+    respx2_mock: respx2.MockRouter, monkeypatch: pytest.MonkeyPatch, premiered: str | None
 ) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/tv/1').respond(
+    respx2_mock.get('https://api.themoviedb.org/3/tv/1').respond(
         200,
         json={
             'id': 1,
@@ -140,7 +140,7 @@ async def test_series_metadata_dates(
     monkeypatch.setattr(
         'seplis.importer.series.tvmaze.requests.get',
         Mock(
-            return_value=httpx.Response(
+            return_value=httpx2.Response(
                 200,
                 json={
                     'id': 1,
@@ -189,9 +189,9 @@ def test_tvdb_episode_validation() -> None:
 @pytest.mark.asyncio
 @pytest.mark.parametrize('birthday,deathday', [('1950-01-01', '2020-02-03'), (None, '')])
 async def test_person_metadata_dates(
-    respx_mock: respx.MockRouter, birthday: str | None, deathday: str | None
+    respx2_mock: respx2.MockRouter, birthday: str | None, deathday: str | None
 ) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/person/1').respond(
+    respx2_mock.get('https://api.themoviedb.org/3/person/1').respond(
         200,
         json={
             'id': 1,
@@ -235,9 +235,9 @@ def movie_payload() -> dict[str, Any]:
 
 @pytest.mark.asyncio
 async def test_movie_metadata_types(
-    respx_mock: respx.MockRouter, movie_payload: dict[str, Any]
+    respx2_mock: respx2.MockRouter, movie_payload: dict[str, Any]
 ) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/movie/1').respond(
+    respx2_mock.get('https://api.themoviedb.org/3/movie/1').respond(
         200, json=movie_payload
     )
     info = await get_movie_data('1')
@@ -252,9 +252,9 @@ async def test_movie_metadata_types(
 
 @pytest.mark.asyncio
 async def test_movie_metadata_rejects_invalid_values(
-    respx_mock: respx.MockRouter, movie_payload: dict[str, Any]
+    respx2_mock: respx2.MockRouter, movie_payload: dict[str, Any]
 ) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/movie/1').respond(
+    respx2_mock.get('https://api.themoviedb.org/3/movie/1').respond(
         200, json={**movie_payload, 'budget': -1}
     )
     with pytest.raises(ValidationError):
@@ -262,8 +262,8 @@ async def test_movie_metadata_rejects_invalid_values(
 
 
 @pytest.mark.asyncio
-async def test_series_cast_types(respx_mock: respx.MockRouter) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/tv/1/aggregate_credits').respond(
+async def test_series_cast_types(respx2_mock: respx2.MockRouter) -> None:
+    respx2_mock.get('https://api.themoviedb.org/3/tv/1/aggregate_credits').respond(
         200,
         json={
             'cast': [
@@ -288,8 +288,8 @@ async def test_series_cast_types(respx_mock: respx.MockRouter) -> None:
 
 
 @pytest.mark.asyncio
-async def test_tmdb_lookup_returns_string_id(respx_mock: respx.MockRouter) -> None:
-    respx_mock.get('https://api.themoviedb.org/3/find/tt1234567').respond(
+async def test_tmdb_lookup_returns_string_id(respx2_mock: respx2.MockRouter) -> None:
+    respx2_mock.get('https://api.themoviedb.org/3/find/tt1234567').respond(
         200, json={'tv_results': [{'id': 123}]}
     )
     assert await TheMovieDB().lookup_from_imdb('tt1234567') == '123'

@@ -2,7 +2,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi import FastAPI
-from httpx import ASGITransport, AsyncClient, Response
+from httpx2 import ASGITransport, AsyncClient, Response
 
 from seplis.api.search.actions.search_actions import search_titles
 from seplis.api.search.router import router
@@ -30,8 +30,7 @@ async def test_search_passes_limit_to_typesense(
         assert await search_titles(query, title, None, limit=60) == []
         assert request.await_count > 0
         assert all(
-            call.kwargs['params']['per_page'] == 60
-            for call in request.await_args_list
+            call.kwargs['params']['per_page'] == 60 for call in request.await_args_list
         )
 
 

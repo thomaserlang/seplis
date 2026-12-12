@@ -1,6 +1,6 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.14"
+# requires-python = ">=3.15"
 # dependencies = [
 #   "textual>=0.89",
 # ]
@@ -12,16 +12,16 @@ import fnmatch
 import subprocess
 from dataclasses import dataclass
 
-from textual import on  # ty: ignore[unresolved-import]
-from textual.app import App, ComposeResult  # ty: ignore[unresolved-import]
-from textual.binding import Binding  # ty: ignore[unresolved-import]
-from textual.containers import (  # ty: ignore[unresolved-import]
+from textual import on  # ty: ignore[import-not-found]
+from textual.app import App, ComposeResult  # ty: ignore[import-not-found]
+from textual.binding import Binding  # ty: ignore[import-not-found]
+from textual.containers import (  # ty: ignore[import-not-found]
     Container,
     Horizontal,
     Vertical,
 )
-from textual.screen import ModalScreen  # ty: ignore[unresolved-import]
-from textual.widgets import (  # ty: ignore[unresolved-import]
+from textual.screen import ModalScreen  # ty: ignore[import-not-found]
+from textual.widgets import (  # ty: ignore[import-not-found]
     Button,
     DataTable,
     Header,

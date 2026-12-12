@@ -1,9 +1,9 @@
 import io
 from typing import Any, cast
 
-import httpx
+import httpx2
 import pytest
-import respx
+import respx2
 
 from seplis import config
 from seplis.api.image import Image
@@ -13,7 +13,7 @@ from seplis.api.testbase import AsyncClient, parse_obj_as, run_file, user_signin
 
 
 @pytest.mark.asyncio
-@respx.mock
+@respx2.mock
 async def test_movie(client: AsyncClient) -> None:
     await user_signin(
         client,
@@ -130,8 +130,8 @@ async def test_movie(client: AsyncClient) -> None:
     assert r.status_code == 422, r.content
 
     # file_id is a uuid
-    respx.post('http://storitch/store/session').mock(
-        return_value=httpx.Response(
+    respx2.post('http://storitch/store/session').mock(
+        return_value=httpx2.Response(
             200,
             json={
                 'type': 'image',
