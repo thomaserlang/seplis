@@ -69,10 +69,10 @@ async def import_documents(collection: str, documents: list[dict[str, Any]]) -> 
         'POST',
         f'/collections/{collection}/documents/import',
         params={'action': 'upsert'},
-        content='\n'.join(utils.json_dumps(d) for d in documents),
+        content=b'\n'.join(utils.json_dumps_bytes(d) for d in documents),
         headers={'Content-Type': 'text/plain'},
     )
-    results = [utils.json_loads(line) for line in response.text.splitlines()]
+    results = [utils.json_loads(line) for line in response.content.splitlines()]
     # Typesense returns HTTP 200 even when individual documents fail.
     errors = [r for r in results if not r.get('success')]
     if errors or len(results) != len(documents):

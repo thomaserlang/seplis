@@ -1,40 +1,11 @@
-import decimal
-from collections import OrderedDict
-from dataclasses import asdict, is_dataclass
 from typing import Any
 
-import orjson
-from pydantic import BaseModel
-from sqlalchemy.engine import Row
+from pydantic_core import from_json, to_json, to_jsonable_python
 
-
-def default(obj: Any) -> Any:
-    if is_dataclass(obj):
-        return asdict(obj)
-    if isinstance(obj, BaseModel):
-        return obj.model_dump()
-    if isinstance(obj, set):
-        return list(obj)
-    if hasattr(obj, 'to_dict'):
-        return obj.to_dict()
-    if hasattr(obj, 'serialize'):
-        return obj.serialize()
-    if isinstance(obj, Row):
-        return dict(obj._mapping)
-    if isinstance(obj, decimal.Decimal):
-        return str(obj)
-    if isinstance(obj, OrderedDict):
-        return dict(obj)
-    raise TypeError
+json_dumps_bytes = to_json
+json_loads = from_json
+json_to_python = to_jsonable_python
 
 
 def json_dumps(obj: Any) -> str:
-    return orjson.dumps(
-        obj,
-        default=default,
-        option=orjson.OPT_UTC_Z | orjson.OPT_NAIVE_UTC,
-    ).decode('utf-8')
-
-
-def json_loads(s: str | bytes) -> Any:
-    return orjson.loads(s.decode() if isinstance(s, bytes) else s)
+    return to_json(obj).decode()

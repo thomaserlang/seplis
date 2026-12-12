@@ -238,9 +238,7 @@ async def save_series_externals(
                 raise exceptions.SeriesExternalDuplicated(
                     external_title=key,
                     external_value=externals[key] or '',
-                    series=utils.json_loads(
-                        utils.json_dumps(series_row_mapper(duplicate_series))
-                    ),
+                    series=utils.json_to_python(series_row_mapper(duplicate_series)),
                 )
 
         if key not in current_externals:

@@ -204,7 +204,7 @@ async def save_person_externals(
                 raise exceptions.PersonExternalDuplicated(
                     external_title=key,
                     external_value=externals[key] or '',
-                    person=utils.json_loads(utils.json_dumps(person_mapper(existing))),
+                    person=utils.json_to_python(person_mapper(existing)),
                 )
 
         if key not in current_externals:

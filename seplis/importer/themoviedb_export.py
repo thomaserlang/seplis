@@ -36,7 +36,7 @@ async def get_ids(
                         await f.write(chunk)
             with gzip.open(tmp) as f:
                 for line in f:
-                    yield id_data_mapper(utils.json_loads(line))
+                    yield id_data_mapper(utils.json_loads(line, cache_strings='keys'))
     finally:
         os.remove(tmp)
 

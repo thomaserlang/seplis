@@ -253,9 +253,7 @@ async def save_movie_externals(
                 raise exceptions.MovieExternalDuplicated(
                     external_title=key,
                     external_value=externals[key],
-                    movie=utils.json_loads(
-                        utils.json_dumps(movie_row_mapper(duplicate_movie))
-                    ),
+                    movie=utils.json_to_python(movie_row_mapper(duplicate_movie)),
                 )
 
         if key not in current_externals:

@@ -3,9 +3,11 @@ import re
 import unicodedata
 from typing import Any
 
-from seplis import utils
+from pydantic import TypeAdapter
 
 from ..schemas.search_schemas import SearchTitleDocument
+
+_DOCUMENT_SERIALIZER = TypeAdapter(SearchTitleDocument).serializer
 
 
 def normalize_name(value: str) -> str:
@@ -54,5 +56,5 @@ def index_document(
         'year': document.release_date.year if document.release_date else 0,
         'imdb': (document.imdb or '').lower(),
         'popularity': max(0.0, document.popularity or 0.0),
-        'payload': utils.json_dumps(document),
+        'payload': _DOCUMENT_SERIALIZER.to_json(document).decode(),
     }

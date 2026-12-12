@@ -45,8 +45,8 @@ class Database:
             isolation_level='AUTOCOMMIT'
             if 'pytest' not in sys.modules
             else 'READ COMMITTED',
-            json_serializer=lambda obj: utils.json_dumps(obj),
-            json_deserializer=lambda s: utils.json_loads(s),
+            json_serializer=utils.json_dumps,
+            json_deserializer=utils.json_loads,
         )
         self.session = async_sessionmaker(
             self.engine, expire_on_commit=False, class_=AsyncSession
